@@ -144,9 +144,10 @@ def check_task(task_id, license):
         time.sleep(5)
 
 
-def download_file(url_for_download, output_path):
+def download_file(url_for_download, output_path, license):
     """Download file from URL and save to output_path."""
-    response = requests.get(url_for_download, stream=True, timeout=60)
+    headers = {"X-License-Key": license}
+    response = requests.get(url_for_download, headers=headers, stream=True, timeout=60)
     if response.status_code != 200:
         raise RuntimeError(f"Download failed: {response.status_code}")
 
@@ -190,7 +191,7 @@ def process_file(license, source_id, output_path, params: VoiceChangeParameters,
             if track["label"] == "converted_mix":
                 url = track["url"]
                 print(f'Downloading the converted file "{url}"...')
-                downloaded_file = download_file(url, output_path)
+                downloaded_file = download_file(url, output_path, license)
                 print(f'The track file has been downloaded to "{downloaded_file}"')
 
         if not downloaded_file:

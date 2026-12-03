@@ -301,9 +301,10 @@ def get_filename_from_content_disposition(header):
     raise ValueError("Invalid header Content-Disposition")
 
 
-def download_file(url_for_download, output_path):
+def download_file(url_for_download, output_path, license):
     """Download file from URL and save to output_path."""
-    response = requests.get(url_for_download, stream=True, timeout=60)
+    headers = {"X-License-Key": license}
+    response = requests.get(url_for_download, headers=headers, stream=True, timeout=60)
     if response.status_code != 200:
         raise RuntimeError(f"Download failed: {response.status_code}")
 
@@ -406,7 +407,7 @@ def batch_process_for_file(
             url = track["url"]
             track_label = track["label"]
             print(f'Downloading the {track_label} track from "{url}"...')
-            downloaded_file = download_file(url, output_path)
+            downloaded_file = download_file(url, output_path, license)
             print(f'The {track_label} track has been downloaded to "{downloaded_file}"')
 
         print(f'The file "{input_path}" has been successfully split')
