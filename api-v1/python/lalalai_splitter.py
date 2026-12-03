@@ -63,7 +63,7 @@ class VoiceCleanParams:
     source_id: str
     noise_cancelling_level: int  # 0, 1, or 2
     dereverb_enabled: bool = False
-    splitter: str = "auto"  # auto, orion, perseus, phoenix, andromeda, lynx
+    splitter: str = "auto"  # auto, orion, perseus, phoenix, andromeda, lynx, cepheus
 
 
 @dataclass
@@ -544,7 +544,7 @@ def main():
         "--splitter",
         type=str,
         default="auto",
-        choices=["auto", "orion", "perseus", "phoenix", "andromeda", "lynx", "lyra"],
+        choices=["auto", "orion", "perseus", "phoenix", "andromeda", "lynx", "cepheus", "lyra"],
         help="Splitter model to use. 'auto' selects the latest available model for the selected stems.",
     )
     parser.add_argument(

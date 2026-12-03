@@ -55,6 +55,9 @@ Parameters:
                           choices: 0 (mild: keeps it as is),
                                    1 (normal: raises it moderately),
                                    2 (aggressive: raises it noticeably more)
+                          With cepheus the levels differ: 0 keeps more voice detail
+                          but may leave some noise, 1 removes noise more strictly,
+                          2 is 1 plus voice compression and normalization
     --dereverb-enabled     Remove echo/reverb from audio (default: false)
                           choices: true, false
     --extraction-level     Extraction quality for stem_separator stems (default: deep_extraction)
@@ -63,7 +66,7 @@ Parameters:
     --multivocal           For "vocals" stem only - separate lead and backing vocals
                           choices: lead_back (splits into lead and backing)
     --splitter             Splitter model to use (default: "auto")
-                          choices: auto, orion, perseus, phoenix, andromeda, lynx, lyra
+                          choices: auto, orion, perseus, phoenix, andromeda, lynx, cepheus, lyra
                           "auto" picks the latest model available for the selected stem
                           Generations: phoenix (v3) → orion (v4) → perseus (v5) → andromeda (v6);
                           newer gives higher quality, but on specific content an older one
@@ -72,6 +75,8 @@ Parameters:
                           - Perseus / Orion: vocals, voice, drum, piano, bass, electric_guitar, acoustic_guitar
                           - Phoenix: all of the above plus synthesizer, strings, wind
                           - Lynx: voice only (voice_clean)
+                          - Cepheus: voice only (voice_clean); "auto" stays on lynx,
+                            so pass cepheus by name and compare both on your recordings
                           - Lyra: music only (demuser)
     --delete               Delete files from LALAL.AI storage after download (default: false)
                           choices: true, false
